@@ -1,0 +1,56 @@
+============================================================
+LOADING ZIMBABWE DHS 2015 DATASETS
+============================================================
+
+📊 Loading Children's Recode...
+   Shape: 6,132 rows × 1114 columns
+   Diarrhea (h11):
+h11
+0.0    4773
+2.0     931
+NaN     325
+8.0     103
+Name: count, dtype: int64
+   Unique clusters: 399
+
+🏠 Loading Household Recode...
+   Shape: 10,534 rows × 3683 columns
+   Toilet type (hv205):
+hv205
+11    3334
+31    2178
+22    1928
+21    1244
+23     874
+12     736
+13      98
+14      77
+42      32
+15      22
+Name: count, dtype: int64
+   Shared toilet (hv225):
+hv225
+0.0    4685
+1.0    3671
+Name: count, dtype: int64
+
+🗺️ Loading Geographic Data...
+   Shape: 400 clusters
+   Columns: ['DHSID', 'DHSCC', 'DHSYEAR', 'DHSCLUST', 'CCFIPS', 'ADM1FIPS', 'ADM1FIPSNA', 'ADM1SALBNA', 'ADM1SALBCO', 'ADM1DHS', 'ADM1NAME', 'DHSREGCO', 'DHSREGNA', 'SOURCE', 'URBAN_RURA', 'LATNUM', 'LONGNUM', 'ALT_GPS', 'ALT_DEM', 'DATUM', 'geometry']
+   GPS zeros (missing): 0
+
+🌍 Loading Geospatial Covariates...
+Traceback (most recent call last):
+  File "/home/elder/Documents/projects/zimbabwe/scripts/01_data_loading.py", line 53, in <module>
+    gc = pd.read_csv(RAW_DATA_DIR / "ZWGC72FL/ZWGC72FL. csv")
+  File "/home/elder/Documents/projects/zimbabwe/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/elder/Documents/projects/zimbabwe/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/elder/Documents/projects/zimbabwe/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/elder/Documents/projects/zimbabwe/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+  File "/home/elder/Documents/projects/zimbabwe/.venv/lib/python3.10/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: '/home/elder/Documents/projects/zimbabwe/data/raw/ZW_2015_DHS_11262025_1252_235749/ZWGC72FL/ZWGC72FL. csv'
